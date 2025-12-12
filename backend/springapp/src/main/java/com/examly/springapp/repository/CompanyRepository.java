@@ -1,0 +1,18 @@
+package com.examly.springapp.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.examly.springapp.model.Company;
+
+@Repository
+public interface CompanyRepository extends JpaRepository<Company, Long> {
+
+    // search by name (case-insensitive contains)
+    List<Company> findByNameContainingIgnoreCase(String name);
+
+    // optional: search by industry
+    List<Company> findByIndustryContainingIgnoreCase(String industry);
+}
